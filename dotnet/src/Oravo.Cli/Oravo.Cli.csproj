@@ -1,0 +1,28 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>Oravo</AssemblyName>
+    <RootNamespace>Oravo.Cli</RootNamespace>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <!-- Publish settings. They are here, not on the command line, so that a normal restore and a
+         publish agree about the packages in the lock files. -->
+    <PublishSingleFile>true</PublishSingleFile>
+    <PublishTrimmed>true</PublishTrimmed>
+    <TrimMode>partial</TrimMode>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Oravo.Core\Oravo.Core.csproj" />
+    <!-- Already a dependency of the ONNX Runtime DirectML package, but nothing copies its DLL next
+         to the exe. Reference it directly so the app uses its own DirectML instead of whatever
+         version the installed Windows happens to have. -->
+    <PackageReference Include="Microsoft.AI.DirectML" Version="1.15.4" GeneratePathProperty="true" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="$(PkgMicrosoft_AI_DirectML)\bin\x64-win\DirectML.dll" Link="DirectML.dll"
+          CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

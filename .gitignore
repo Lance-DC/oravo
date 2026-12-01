@@ -1,0 +1,30 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# Editors
+.vscode/
+.idea/
+
+# Python
+__pycache__/
+*.pyc
+*.egg-info/
+.venv/
+venv/
+
+# Node
+node_modules/
+
+# Models and build output
+models/
+dist/
+build/
+
+# Secrets
+.env
+
+# .NET
+dotnet/**/bin/
+dotnet/**/obj/
+*.user

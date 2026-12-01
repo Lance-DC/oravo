@@ -1,0 +1,20 @@
+<Project>
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <!-- Record the published platform in the lock files, so publishing leaves them unchanged. -->
+    <RuntimeIdentifiers>win-x64</RuntimeIdentifiers>
+    <LangVersion>14</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <Version>0.5.0</Version>
+    <Authors>Lance Taylor</Authors>
+    <Product>Oravo</Product>
+    <!-- Keep the build machine's folder names out of the debug data inside the exe. -->
+    <PathMap>$(MSBuildThisFileDirectory)=/oravo/dotnet/</PathMap>
+    <!-- Pin every package (including transitive ones) in packages.lock.json and
+         refuse to restore anything that does not match. -->
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+    <RestoreLockedMode Condition="'$(CI)' == 'true' or '$(LOCKED_RESTORE)' == 'true'">true</RestoreLockedMode>
+  </PropertyGroup>
+</Project>
